@@ -1,0 +1,33 @@
+# 127,174,272 params total (106,202,752 non-embed + 20,971,520 tied embed)
+# embed (tied): 32768 * 640 = 20,971,520
+# per layer (x24): q/o 2*640*640 (819,200) + k/v 2*640*128 (163,840) + qk_norm 128 + swiglu 3*640*1792 (3,440,640) + rmsnorm 2*640 (1,280) = 4,425,088
+# 24 layers: 106,202,112, final_norm: 640
+
+hf_architecture: Qwen3ForCausalLM
+gguf_architecture: qwen3
+
+vocab_size: 32768
+hidden_size: 640
+num_hidden_layers: 24
+num_attention_heads: 10
+num_key_value_heads: 2
+head_dim: 64
+intermediate_size: 1792
+hidden_act: silu
+
+max_position_embeddings: 2048
+rope_theta: 50000.0
+rms_norm_eps: 1.0e-6
+
+qk_norm: true
+attention_bias: false
+mlp_bias: false
+tie_word_embeddings: true
+
+dtype: bfloat16
+mtp_depth: 0
+
+bos_token_id: 0
+eos_token_id: 0
+pad_token_id: 0
+tokenizer_pre: qwen2
